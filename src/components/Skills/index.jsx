@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-import Loader from 'react-loaders'
+import { Loader } from 'react-loaders'
 
 import IconBar from './iconbar'
 import { skillCategories, skillsFor } from './skillsData'

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router'
 
 import About from './components/About'
 import Experience from './components/Experience'

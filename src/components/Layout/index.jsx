@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { useLocation, useNavigate, useOutlet } from 'react-router-dom'
+import { useLocation, useNavigate, useOutlet } from 'react-router'
 
 import NextSection from '../NextSection'
 import Sidebar from '../Sidebar/'
@@ -51,6 +51,7 @@ const Layout = () => {
     )
     return () => clearTimeout(timer)
     // outlet changes with the location, so the pathname is the only trigger
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname])
 
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router'
 
 // same order as the sidebar
 export const sections = [

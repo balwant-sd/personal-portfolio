@@ -1,6 +1,6 @@
 import { faArrowDown, faComments } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { sectionNames, sections } from '../Layout/useSectionScroll'
 import { openTalk } from '../TalkToMe'

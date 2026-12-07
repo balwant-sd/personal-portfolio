@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import Loader from 'react-loaders'
+import { Loader } from 'react-loaders'
 
 import AskMe from './AskMe'
 import Logo from './Logo'
