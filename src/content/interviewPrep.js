@@ -20,6 +20,7 @@
 
 import apis from './learn/apis'
 import behavioural from './learn/behavioural'
+import buildTools from './learn/buildTools'
 import css from './learn/css'
 import databases from './learn/databases'
 import devops from './learn/devops'
@@ -28,6 +29,7 @@ import html from './learn/html'
 import javascript from './learn/javascript'
 import nextjs from './learn/nextjs'
 import nodejs from './learn/nodejs'
+import packages from './learn/packages'
 import performanceA11y from './learn/performanceA11y'
 import quality from './learn/quality'
 import react from './learn/react'
@@ -41,6 +43,8 @@ export const topics = [
   javascript,
   react,
   nextjs,
+  buildTools,
+  packages,
   storage,
   nodejs,
   databases,

@@ -5,13 +5,38 @@ const react = {
     {
       id: 'react-state-management',
       kind: 'Question',
-      title: 'State management: Context vs Redux',
+      title: 'Zustand vs Redux vs Context',
       notes: [
-        'Start local: useState or useReducer in the component that needs it, lifted to the nearest common parent when siblings share it.',
-        'Context passes a value down the tree without prop drilling. Good for values that change rarely: theme, current user, locale. Every consumer re-renders when the value changes, so one big context with frequently changing state causes many re-renders; split contexts or memoise the value.',
-        'Redux (today, Redux Toolkit) keeps global state in one store, updated by dispatched actions through reducers. Components subscribe to slices with selectors, so only what changed re-renders. Brings devtools, middleware and predictable updates; worth it for large shared client state.',
-        'Lighter stores like Zustand or Jotai give selector-based subscriptions with far less boilerplate.',
-        'Server data (API responses) is a separate concern: libraries like TanStack Query or RTK Query handle caching, refetching and loading states better than putting responses in global state.',
+        'Start local: useState or useReducer in the component that needs it, lifted to the nearest common parent when siblings share it. Reach for shared state only when that gets awkward.',
+        'Context: built into React, no library. Passes a value down the tree without prop drilling. Best for values that change rarely: theme, current user, locale, feature flags. It is a delivery mechanism, not a state manager; every consumer re-renders when the value changes (see the Context bottleneck item).',
+        'Redux (today, Redux Toolkit): one central store updated by dispatched actions through reducers. Components subscribe with selectors, so only what changed re-renders. Strong conventions, excellent devtools (time-travel), middleware, and RTK Query for API data. Best for large apps, big teams and complex shared state where structure and traceability matter. More concepts and code.',
+        'Zustand: a small store created with one function and read through a hook, with selectors so components re-render only for the slice they use. No Provider, very little boilerplate, works outside React too. Best for small to medium apps or as a lighter Redux replacement. Fewer conventions, so large teams need their own patterns.',
+        'Quick choice: rarely changing app-wide values → Context; frequently changing shared client state in a small or medium app → Zustand; large app, many developers, complex flows → Redux Toolkit.',
+        'Server data (API responses) is a separate concern: TanStack Query or RTK Query handle caching, refetching and loading states better than putting responses in any global store.',
+      ],
+    },
+    {
+      id: 'react-zustand',
+      kind: 'Concept',
+      title: 'What is Zustand?',
+      notes: [
+        'Zustand is a small state management library for React (current major version 5). A store is created with create(), and the call returns a hook that any component can use; no Provider wrapper is needed.',
+        'Example: const useCart = create((set) => ({ items: [], add: (item) => set((s) => ({ items: [...s.items, item] })) })). In a component: const items = useCart((s) => s.items).',
+        'Selectors are the key to performance: a component re-renders only when the value its selector returns changes (strict equality). When selecting several values as an object or array, wrap the selector in useShallow so a new object each time doesn’t trigger re-renders.',
+        'Updates with set are immutable merges at the top level; nested objects still need spreading (or the immer middleware). get() reads current state inside actions, and the store can also be read or changed outside React.',
+        'Middleware: persist (save to localStorage or other storage), devtools (Redux DevTools extension), immer (mutating-style updates).',
+      ],
+    },
+    {
+      id: 'react-context-bottleneck',
+      kind: 'Bottleneck',
+      title: 'Bottleneck of Context',
+      notes: [
+        'When a context’s value changes, every component that reads it with useContext re-renders, even if it only uses one field that didn’t change. Context has no selectors.',
+        'Common trap: value={{ user, setUser }} creates a new object on every render of the provider, so all consumers re-render whenever the provider re-renders, even with no real change.',
+        'One big context holding fast-changing state (form inputs, cursor position, timers) makes large parts of the tree re-render on every change and the UI starts to lag.',
+        'Fixes: memoise the value with useMemo; split into several small contexts by how often they change; separate state and dispatch into two contexts (components that only dispatch never re-render); keep the provider low in the tree; wrap expensive children in React.memo.',
+        'If you need selectors or frequent updates of shared state, use a store such as Zustand or Redux, which only re-render the components whose selected slice changed.',
       ],
     },
     {
@@ -57,7 +82,7 @@ const react = {
         'Webpack is a bundler: starting from entry files it follows every import, transforms files with loaders, and outputs optimised bundles for the browser.',
         'Core ideas: entry, output, loaders (transform files: babel-loader for JSX and modern JS, css-loader and sass-loader for styles), plugins (whole-build tasks: HtmlWebpackPlugin, minifiers, env variables), and mode (development or production).',
         'Optimisations: tree shaking (drops unused exports from ES modules), code splitting with dynamic import() to load parts on demand, content hashes in file names for long-term caching, and minification (Terser).',
-        'Create React App and older Next.js versions use webpack under the hood. Newer tools focus on speed: Vite (esbuild in dev, Rollup for builds) and Turbopack (Next.js).',
+        'Create React App and older Next.js versions use webpack under the hood. Newer tools focus on speed: Vite (since Vite 8, a single Rust bundler called Rolldown) and Turbopack (Next.js). See the Build tools & frameworks topic.',
       ],
     },
     {
