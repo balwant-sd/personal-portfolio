@@ -107,6 +107,53 @@ const react = {
         'Better mental model with hooks: don’t think in lifecycle events, think “which external thing does this effect keep in sync, and with which values?”',
       ],
     },
+    {
+      id: 'react-concurrent-features',
+      kind: 'Concept',
+      title: 'Concurrent features: transitions, Suspense, the use hook',
+      notes: [
+        'React 18 made rendering interruptible. Updates can be marked as urgent (typing, clicking) or non-urgent, so heavy re-renders don’t freeze input.',
+        'useTransition and startTransition mark an update as non-urgent; React keeps the current UI responsive and shows isPending meanwhile. useDeferredValue gives a lagging copy of a value, e.g. to filter a big list without slowing the input.',
+        'Suspense shows a fallback while part of the tree waits for code (React.lazy) or data (with a framework or a Suspense-ready library). Nested boundaries let parts of the page load independently; on the server it powers streaming HTML.',
+        'React 19 (Dec 2024) added the use hook (read a promise or context during render, inside Suspense), Actions with useActionState, useFormStatus and useOptimistic for forms and mutations, and ref as a normal prop.',
+        'React 19.2 added Activity (hide part of the UI while keeping its state) and useEffectEvent (read the latest values inside an effect without making them dependencies).',
+      ],
+    },
+    {
+      id: 'react-performance',
+      kind: 'Bottleneck',
+      title: 'Performance profiling and large lists',
+      notes: [
+        'Measure before optimising: the React DevTools Profiler shows which components rendered, why, and how long each took. "Highlight updates when components render" makes wasted renders visible.',
+        'Common causes of slow UIs: state kept too high (one update re-renders a huge tree), new objects or functions passed as props every render to memoised children, a large context that changes often, and expensive calculations during render.',
+        'Fixes: move state down to where it is used, split components, React.memo with stable props (useMemo, useCallback), split contexts, and transitions for heavy non-urgent updates.',
+        'React Compiler (stable since October 2025) memoises components and values automatically at build time, which removes most hand-written useMemo, useCallback and React.memo where it is enabled.',
+        'Long lists: render only the visible rows with virtualisation (react-window, TanStack Virtual), paginate or load more, and always use stable keys. Also lazy-load heavy routes and components to cut initial JavaScript.',
+      ],
+    },
+    {
+      id: 'react-controlled-uncontrolled',
+      kind: 'Concept',
+      title: 'Controlled vs uncontrolled forms',
+      notes: [
+        'Controlled: React state is the single source of truth. value comes from state and onChange updates it. Easy to validate as the user types, format input, and enable or disable buttons, but each keystroke re-renders.',
+        'Uncontrolled: the DOM keeps the value; read it when needed with a ref or from the form’s FormData on submit, and set the starting value with defaultValue.',
+        'Don’t switch an input between the two: going from value={undefined} to a string causes React’s "changing an uncontrolled input to be controlled" warning. Initialise state with an empty string.',
+        'Large forms usually use a library such as React Hook Form (mostly uncontrolled, fast) or Formik, with schema validation (Zod, Yup). React 19 form Actions also work well with uncontrolled inputs.',
+      ],
+    },
+    {
+      id: 'react-custom-hooks',
+      kind: 'Concept',
+      title: 'Custom hooks',
+      notes: [
+        'A custom hook is a function whose name starts with use and which calls other hooks. It shares stateful logic between components, not the state itself: each component that calls it gets its own state.',
+        'Good candidates: logic repeated across components, such as useDebounce, useLocalStorage, useMediaQuery, useOnClickOutside, or a data-fetching hook with loading and error states.',
+        'Keep them focused and name them by purpose; return what callers need (a value, a [value, setter] pair, or an object for several values).',
+        'Don’t extract a hook just to shorten a component, or to wrap a single useState; a hook earns its place when it hides real complexity or is reused.',
+        'They follow the rules of hooks, and are tested with React Testing Library’s renderHook.',
+      ],
+    },
   ],
 }
 

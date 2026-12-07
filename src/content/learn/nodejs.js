@@ -118,6 +118,62 @@ const nodejs = {
         'Good answer shape: start with a monolith or modular monolith; extract a service when a part needs independent scaling, deployment, a different stack or a separate team. Name what must exist first: API gateway, service discovery, observability, clear data ownership.',
       ],
     },
+    {
+      id: 'node-streams-backpressure',
+      kind: 'Concept',
+      title: 'Streams and backpressure',
+      notes: [
+        'Streams process data in chunks instead of loading everything into memory: reading a 2GB file, proxying an upload, generating a large CSV. Four types: Readable, Writable, Duplex (both, e.g. a socket) and Transform (modifies data passing through, e.g. gzip).',
+        'Backpressure: when the consumer is slower than the producer, data piles up in memory. write() returns false when the buffer is full; the producer should pause until the drain event.',
+        'pipeline() from node:stream (or stream/promises) connects streams, handles backpressure automatically, and cleans up and reports errors from any stage. Prefer it over chaining .pipe(), which does not forward errors.',
+        'Typical interview example: stream a file to the HTTP response instead of readFile then send, keeping memory flat regardless of file size.',
+      ],
+    },
+    {
+      id: 'node-cluster-vs-worker-threads',
+      kind: 'Question',
+      title: 'cluster vs worker_threads',
+      notes: [
+        'cluster forks several Node processes that share one server port, usually one per CPU core. It scales request handling across cores. Each process has its own memory, so in-memory state is not shared. PM2 cluster mode does the same.',
+        'worker_threads run JavaScript on extra threads inside one process. Use them for CPU-heavy tasks (hashing, image processing, parsing) so the main event loop stays free. Data is copied between threads unless transferred, or shared through SharedArrayBuffer.',
+        'In containers (Kubernetes, ECS) the usual approach is one Node process per container and more containers, rather than cluster inside a container.',
+        'Short answer: cluster for throughput across cores, worker_threads for offloading CPU work from a single process.',
+      ],
+    },
+    {
+      id: 'node-graceful-shutdown',
+      kind: 'Edge case',
+      title: 'Graceful shutdown',
+      notes: [
+        'When a deploy or scaler stops a process it sends SIGTERM (Ctrl+C sends SIGINT), then kills it after a grace period. Without handling it, in-flight requests fail and jobs stop halfway.',
+        'On SIGTERM: stop accepting new connections (server.close()), let in-flight requests finish, stop taking new queue jobs, finish or release current ones, close database and Redis connections, then exit.',
+        'Add a timeout that forces exit if cleanup hangs, kept shorter than the platform’s grace period. Mark the instance unhealthy first so the load balancer stops sending traffic.',
+        'Long-lived connections (keep-alive, WebSockets) can keep server.close() waiting; close idle connections (server.closeIdleConnections) or tell clients to reconnect.',
+      ],
+    },
+    {
+      id: 'node-error-handling',
+      kind: 'Concept',
+      title: 'Error handling and process crashes',
+      notes: [
+        'Operational errors are expected failures (network timeout, invalid input, file missing): handle them, return proper responses, retry where safe. Programmer errors are bugs (undefined is not a function): let them fail loudly and fix the code.',
+        'Async code: use try/catch around await, return or await every promise, and in Express send errors to the error middleware (automatic for async handlers in Express 5).',
+        'uncaughtException and unhandledRejection mean the process may be in an unknown state. Log them, then exit and let the process manager (PM2, Kubernetes, systemd) restart it; don’t keep running as if nothing happened.',
+        'Use custom error classes with status codes, a central error handler that hides internal details from clients, and send errors to monitoring (Sentry) with a request id.',
+      ],
+    },
+    {
+      id: 'node-security-basics',
+      kind: 'Concern',
+      title: 'Security basics for Node APIs',
+      notes: [
+        'Validate and sanitise all input at the edge (Zod, Joi, Fastify schemas) and limit request body size. Never trust client data.',
+        'Injection: use parameterised queries or an ORM for SQL; for MongoDB block operator injection (e.g. a body of { "$gt": "" }) by validating types. Never build shell commands from user input.',
+        'Headers and transport: HTTPS only, helmet for security headers, strict CORS (no wildcard with credentials).',
+        'Abuse: rate-limit logins and expensive endpoints, lock or slow down after repeated failures, hash passwords with bcrypt or argon2.',
+        'Secrets in environment variables or a secrets manager, never in code or logs; keep dependencies patched (npm audit, Dependabot); run with least privilege.',
+      ],
+    },
   ],
 }
 

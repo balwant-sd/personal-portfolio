@@ -84,6 +84,64 @@ const javascript = {
         'Why teams adopt it: catches errors before runtime, makes refactoring safe, and gives editor autocomplete and inline documentation.',
       ],
     },
+    {
+      id: 'js-this-call-apply-bind',
+      kind: 'Concept',
+      title: 'this, call, apply and bind',
+      notes: [
+        'this is decided by how a function is called, not where it is written: as a method (obj.fn()) this is obj; as a plain call (fn()) this is undefined in strict mode and modules (the global object otherwise); with new it is the new object.',
+        'Arrow functions have no this of their own; they use this from the surrounding scope. Good for callbacks inside methods, wrong as object methods that need this.',
+        'call and apply invoke a function with a chosen this: fn.call(ctx, a, b) and fn.apply(ctx, [a, b]). bind returns a new function permanently tied to ctx (and optionally some arguments).',
+        'Classic bug: passing a method as a callback loses its object (setTimeout(obj.fn) or onClick={this.handle} in class components). Fix with bind or an arrow function.',
+        'Common task: write your own bind, or explain what this logs in a small snippet.',
+      ],
+    },
+    {
+      id: 'js-prototypes',
+      kind: 'Concept',
+      title: 'Prototypes and inheritance',
+      notes: [
+        'Every object has an internal link to a prototype object. When a property isn’t found on the object, JavaScript looks it up along the prototype chain until it reaches null.',
+        'Constructor functions put shared methods on Fn.prototype, so every instance created with new shares one copy. Object.create(proto) makes an object with a chosen prototype.',
+        'class syntax (ES6) is a cleaner way to write the same prototype-based model: extends sets up the chain and super calls the parent constructor or methods.',
+        'Methods on the prototype are shared; properties set in the constructor belong to each instance. hasOwnProperty (or Object.hasOwn) tells them apart.',
+        'Mention composition over deep inheritance: small objects or functions combined, rather than long class hierarchies.',
+      ],
+    },
+    {
+      id: 'js-hoisting-tdz',
+      kind: 'Concept',
+      title: 'Hoisting and the temporal dead zone',
+      notes: [
+        'Declarations are processed before code runs. var declarations are hoisted and initialised to undefined, so reading one before its line gives undefined rather than an error.',
+        'let, const and class are hoisted too but not initialised: accessing them before the declaration throws a ReferenceError. The gap from the start of the scope to the declaration is the temporal dead zone (TDZ).',
+        'Function declarations are hoisted completely and can be called before they appear. Function expressions and arrow functions assigned to variables follow the rules of that variable.',
+        'Practical rule: declare before use, prefer const, then let; avoid var.',
+      ],
+    },
+    {
+      id: 'js-debounce-throttle',
+      kind: 'Concept',
+      title: 'Debounce vs throttle',
+      notes: [
+        'Both limit how often a function runs in response to rapid events.',
+        'Debounce waits until the events stop for a set time, then runs once. Good for search-as-you-type, autosave, and window resize finishing.',
+        'Throttle runs at most once per interval while events keep coming. Good for scroll and mousemove handlers, infinite scroll checks, rate-limiting button presses.',
+        'Common task: write debounce from scratch using setTimeout and clearTimeout inside a closure; mention leading and trailing options, and cancelling on unmount in React.',
+      ],
+    },
+    {
+      id: 'js-memory-leaks',
+      kind: 'Bottleneck',
+      title: 'Garbage collection and memory leaks',
+      notes: [
+        'JavaScript frees memory automatically with mark-and-sweep: anything that can no longer be reached from the roots (globals, the current call stack) gets collected.',
+        'A leak is memory that stays reachable by accident. Common causes: event listeners and timers never removed, growing caches or arrays without a limit, closures holding large objects, references to removed DOM nodes, and accidental globals.',
+        'In React: subscriptions and intervals created in useEffect without a cleanup. In Node: module-level caches that grow forever, listeners added per request.',
+        'Finding leaks: Chrome DevTools Memory panel (compare heap snapshots, allocation timeline), and in Node, heap snapshots or watching heap usage grow over time.',
+        'WeakMap and WeakRef hold references that don’t prevent collection, useful for caches keyed by objects.',
+      ],
+    },
   ],
 }
 

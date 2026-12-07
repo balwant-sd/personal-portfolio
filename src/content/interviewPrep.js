@@ -16,8 +16,11 @@
 // }
 
 import apis from './learn/apis'
+import behavioural from './learn/behavioural'
 import css from './learn/css'
 import databases from './learn/databases'
+import devops from './learn/devops'
+import dsa from './learn/dsa'
 import html from './learn/html'
 import javascript from './learn/javascript'
 import nextjs from './learn/nextjs'
@@ -26,6 +29,7 @@ import performanceA11y from './learn/performanceA11y'
 import quality from './learn/quality'
 import react from './learn/react'
 import storage from './learn/storage'
+import systemDesign from './learn/systemDesign'
 
 export const topics = [
   html,
@@ -37,6 +41,10 @@ export const topics = [
   nodejs,
   databases,
   apis,
+  systemDesign,
+  dsa,
+  devops,
   quality,
   performanceA11y,
+  behavioural,
 ]
