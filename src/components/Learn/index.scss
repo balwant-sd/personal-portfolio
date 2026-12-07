@@ -104,6 +104,37 @@
     letter-spacing: 0.5px;
   }
 
+  // resources kept for the whole topic, listed above its items
+  > ul.topic-links {
+    margin: 0 0 12px;
+    gap: 8px;
+
+    li {
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 10px;
+      background: rgba(255, 215, 0, 0.05);
+    }
+
+    a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      color: #fff;
+      font-size: 15px;
+      text-decoration: none;
+
+      svg {
+        font-size: 11px;
+        color: #8d8d8d;
+      }
+
+      &:hover {
+        color: #ffd700;
+      }
+    }
+  }
+
   > ul {
     display: flex;
     flex-direction: column;

@@ -93,8 +93,11 @@ const Learn = () => {
           if (hideDone && done[item.id]) return false
           return !q || searchableText(t.name, item).includes(q)
         }),
+        links: (t.links || []).filter(
+          (link) => !q || `${t.name} ${link.title}`.toLowerCase().includes(q)
+        ),
       }))
-      .filter((t) => t.items.length > 0)
+      .filter((t) => t.items.length > 0 || t.links.length > 0)
   }, [topic, query, hideDone, done])
 
   return (
@@ -153,6 +156,18 @@ const Learn = () => {
       {visible.map((t) => (
         <section key={t.name} className="learn-topic">
           <h2>{t.name}</h2>
+          {t.links.length > 0 && (
+            <ul className="topic-links">
+              {t.links.map((link) => (
+                <li key={link.url}>
+                  <a href={link.url} target="_blank" rel="noreferrer">
+                    {link.title}
+                    <FontAwesomeIcon icon={faExternalLinkAlt} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul>
             {t.items.map((item) => (
               <li key={item.id} className={done[item.id] ? 'is-done' : ''}>

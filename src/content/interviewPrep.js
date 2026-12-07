@@ -6,6 +6,9 @@
 // Nothing goes in here that he didn't ask for. Each topic lives in its own
 // file under ./learn; this file sets their order.
 //
+// A topic can also have links: [{ title, url }] for resources that belong
+// to the topic as a whole rather than to one item.
+//
 // Item shape:
 // {
 //   id: 'unique-id',        // must stay unchanged: progress is saved against it
@@ -28,6 +31,7 @@ import nodejs from './learn/nodejs'
 import performanceA11y from './learn/performanceA11y'
 import quality from './learn/quality'
 import react from './learn/react'
+import security from './learn/security'
 import storage from './learn/storage'
 import systemDesign from './learn/systemDesign'
 
@@ -41,6 +45,7 @@ export const topics = [
   nodejs,
   databases,
   apis,
+  security,
   systemDesign,
   dsa,
   devops,
