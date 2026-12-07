@@ -20,15 +20,14 @@ const Sidebar = () => {
           <span className="sub-logo">Balwant</span>
         </Link>
         <nav>
-          <NavLink exact="true" activeclassname="active" to="/">
+          <NavLink end to="/">
             <FontAwesomeIcon icon={faHome} color="#4d4d4e" />
           </NavLink>
-          <NavLink activeclassname="active" className="about-link" to="/about">
+          <NavLink className="about-link" to="/about">
             <FontAwesomeIcon icon={faUser} color="#4d4d4e" />
           </NavLink>
 
           <NavLink
-            activeclassname="active"
             className="experience-link"
             to="/experience"
           >
@@ -36,7 +35,6 @@ const Sidebar = () => {
           </NavLink>
 
           <NavLink
-            activeclassname="active"
             className="projects-link"
             to="/projects"
           >
@@ -44,7 +42,6 @@ const Sidebar = () => {
           </NavLink>
 
           <NavLink
-            activeclassname="active"
             className="skills-link"
             to="/skills"
           >
