@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import About from './components/About'
@@ -7,6 +9,9 @@ import Layout from './components/Layout'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Soundbar from './components/Soundbar'
+// hidden personal page; loaded only when /learn is opened
+const Learn = lazy(() => import('./components/Learn'))
+
 import './App.scss'
 import './mobile.scss'
 
@@ -21,6 +26,14 @@ function App() {
           <Route path="experience" element={<Experience />} />
           <Route path="projects" element={<Projects />} />
           <Route path="/skills" element={<Skills />} />
+          <Route
+            path="learn"
+            element={
+              <Suspense fallback={null}>
+                <Learn />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

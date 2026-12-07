@@ -1,0 +1,239 @@
+// Hidden /learn page. Desktop: the page scrolls inside its own container,
+// since section layers don't scroll there. Phones scroll the layer (mobile.scss).
+.container.learn-page {
+  box-sizing: border-box;
+  padding: 0 6% 80px 10%;
+  overflow-y: auto;
+  color: #fff;
+  font-family: 'Helvetica Neue', sans-serif;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #00ff7f;
+    border-radius: 4px;
+  }
+
+  .filter-container {
+    margin: 18px 0 8px;
+  }
+}
+
+.learn-header {
+  h1 {
+    margin: 10px 0 6px;
+    color: #00ff7f;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 53px;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: #ccc;
+    font-size: 16px;
+  }
+}
+
+.learn-progress {
+  max-width: 420px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: #00ff7f;
+    transition: width 0.3s ease;
+  }
+}
+
+.learn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+
+  input[type='search'] {
+    flex: 1 1 260px;
+    max-width: 420px;
+    padding: 10px 14px;
+    border: 1px solid rgba(0, 255, 127, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 15px;
+
+    &:focus {
+      outline: none;
+      border-color: #00ff7f;
+    }
+  }
+
+  .hide-done {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+.learn-empty {
+  margin-top: 24px;
+  color: #8d8d8d;
+  font-size: 15px;
+}
+
+.learn-topic {
+  margin-top: 28px;
+  max-width: 900px;
+
+  h2 {
+    margin: 0 0 12px;
+    color: #ffd700;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul > li {
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 255, 127, 0.2);
+    border-radius: 10px;
+    background: rgba(0, 255, 127, 0.05);
+    transition: opacity 0.2s ease;
+
+    &.is-done {
+      opacity: 0.55;
+    }
+  }
+}
+
+.item-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.done-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 0;
+  border: 1.5px solid #00ff7f;
+  border-radius: 6px;
+  background: transparent;
+  color: #000;
+  font-size: 12px;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: #00ff7f;
+  }
+}
+
+.item-title {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+
+  .chevron {
+    margin-left: auto;
+    color: #8d8d8d;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+
+    &.is-open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.item-kind {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.15);
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.item-body {
+  margin: 12px 0 2px 34px;
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.item-links {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #00ff7f;
+    text-decoration: none;
+
+    svg {
+      font-size: 11px;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container.learn-page {
+    padding: 84px 20px 110px;
+  }
+
+  .learn-header h1 {
+    font-size: 40px;
+  }
+
+  .item-body {
+    margin-left: 0;
+  }
+}
